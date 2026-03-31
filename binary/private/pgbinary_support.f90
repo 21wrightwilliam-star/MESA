@@ -83,6 +83,28 @@ contains
    end subroutine pgbinary_clear
 
 
+   subroutine init_pgbinary_plot_state(b)
+      type (binary_info), pointer :: b
+      integer :: i
+      type (pgbinary_win_file_data), pointer :: p
+
+      ! These fields are runtime bookkeeping; they are not populated
+      ! by the pgbinary inlist reader.
+      do i = 1, num_pgbinary_plots
+         p => b% pg% pgbinary_win_file_ptr(i)
+         p% do_win = .false.
+         p% do_file = .false.
+         p% id_win = 0
+         p% id_file = 0
+         p% prev_win_width = -1
+         p% prev_win_aspect_ratio = -1
+         p% have_called_mkdir = .false.
+         p% file_dir_for_previous_mkdir = ''
+         p% most_recent_filename = ''
+      end do
+   end subroutine init_pgbinary_plot_state
+
+
    subroutine init_pgbinary(ierr)
       use pgstar_support, only : init_pgstar
       integer, intent(out) :: ierr
@@ -708,4 +730,3 @@ contains
    end subroutine show_pgbinary_decorator
 
 end module pgbinary_support
-

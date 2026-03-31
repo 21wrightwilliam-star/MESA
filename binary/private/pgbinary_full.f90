@@ -121,6 +121,7 @@ contains
          close(iounit)
       end if
       call pgbinary_clear(b)
+      call init_pgbinary_plot_state(b)
    end subroutine do_start_new_run_for_pgbinary
 
 
@@ -131,6 +132,7 @@ contains
       ierr = 0
       if (.not. b% job% pgbinary_flag) return
       call pgbinary_clear(b)
+      call init_pgbinary_plot_state(b)
       call read_pgbinary_data(b, ierr)
       if (ierr /= 0) then
          write(*, *) 'failed in read_pgbinary_data'
